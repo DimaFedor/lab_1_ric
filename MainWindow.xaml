@@ -1,0 +1,69 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Калькулятор кредиту та депозиту"
+        Height="450" Width="514"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Сума:"/>
+        <TextBox x:Name="amountTextBox"
+                 Grid.Row="1"
+                 Margin="0,5"
+                 TextChanged="Input_TextChanged"/>
+
+        <TextBlock Text="Річна ставка (%):"
+                   Grid.Row="2"/>
+        <TextBox x:Name="rateTextBox"
+                 Grid.Row="3"
+                 Margin="0,5"
+                 TextChanged="Input_TextChanged"/>
+
+        <TextBlock Text="Термін (місяці):"
+                   Grid.Row="4"/>
+        <TextBox x:Name="monthsTextBox"
+                 Grid.Row="5"
+                 Margin="0,5,0,188"
+                 TextChanged="Input_TextChanged"/>
+
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,15" Height="30" VerticalAlignment="Bottom">
+
+            <Button x:Name="calculateCreditButton"
+                    Content="Розрахувати кредит"
+                    Width="140"
+                    Margin="5"
+                    Click="CalculateCredit_Click"/>
+
+            <Button x:Name="calculateDepositButton"
+                    Content="Розрахувати депозит"
+                    Width="150"
+                    Margin="5"
+                    Click="CalculateDeposit_Click"/>
+
+            <Button x:Name="saveResultButton"
+                    Content="Зберегти"
+                    Width="100"
+                    Margin="5"
+                    Click="SaveResult_Click"/>
+        </StackPanel>
+
+        <TextBlock x:Name="resultTextBlock"
+                   Grid.Row="5"
+                   Margin="-5,62,5,29"
+                   TextWrapping="Wrap"
+                   FontSize="14"/>
+    </Grid>
+</Window>
